@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head(~{::title})}">
+    <title th:text="${cliente.id} != null ? 'Editar Cliente' : 'Registrar Nuevo Cliente'">Cliente</title>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: navbar}"></div>
+    <div th:replace="~{fragments/header :: scripts}"></div>
+
+    <div class="container container-main">
+        <div class="card-list">
+            <h3 th:text="${cliente.id} != null ? 'Editar Cliente' : 'Registrar Nuevo Cliente'" class="mb-3"></h3>
+            <form th:action="${cliente.id} != null ? @{'/clientes/' + ${cliente.id}} : @{/clientes}" th:object="${cliente}" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre</label>
+                        <input class="form-control" type="text" th:field="*{nombre}" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Apellidos</label>
+                        <input class="form-control" type="text" th:field="*{apellidos}" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" type="email" th:field="*{email}" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Teléfono</label>
+                        <input class="form-control" type="text" th:field="*{telefono}" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">DNI</label>
+                        <input class="form-control" type="text" th:field="*{dni}" required />
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary btn-primary-custom">
+                        <span th:text="${cliente.id} != null ? 'Actualizar Cliente' : 'Guardar Cliente'"></span>
+                    </button>
+                    <a th:href="@{/clientes}" class="btn btn-link">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

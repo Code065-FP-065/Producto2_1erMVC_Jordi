@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head(~{::title})}">
+    <title>Dashboard - RentCar</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+<div th:replace="~{fragments/header :: scripts}"></div>
+
+<div class="container container-main">
+    <h2 class="page-title mb-1">Dashboard</h2>
+    <p class="text-muted mb-4">Resumen rápido</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-muted small">Total clientes</div>
+                    <div class="h4 mb-0" th:text="${totalClientes}">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-muted small">Vehículos disponibles</div>
+                    <div class="h4 mb-0" th:text="${vehiculosDisponibles}">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-muted small">Alquileres en curso</div>
+                    <div class="h4 mb-0" th:text="${alquileresActivos}">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Últimos clientes</h5>
+                        <a th:href="@{/clientes}" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="text-muted small">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="c : ${ultimosClientes}">
+                                <td th:text="${c.nombre} + ' ' + ${c.apellidos}">Nombre</td>
+                                <td th:text="${c.email}">email</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(ultimosClientes)}">
+                                <td colspan="2" class="text-muted text-center">Sin clientes aún.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Vehículos disponibles</h5>
+                        <a th:href="@{/vehiculos}" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="text-muted small">
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="v : ${vehiculosDisponiblesLista}">
+                                <td th:text="${v.matricula}">1234ABC</td>
+                                <td th:text="${v.marca}">Marca</td>
+                                <td th:text="${v.modelo}">Modelo</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(vehiculosDisponiblesLista)}">
+                                <td colspan="3" class="text-muted text-center">Sin vehículos disponibles.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-3">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Alquileres recientes</h5>
+                        <a th:href="@{/alquileres}" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="text-muted small">
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Vehículo</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="a : ${alquileresRecientes}">
+                                <td th:text="${a.cliente != null ? a.cliente.nombre : '-'}">Cliente</td>
+                                <td th:text="${a.vehiculo != null ? a.vehiculo.matricula : '-'}">Matricula</td>
+                                <td th:text="${a.estado}">Estado</td>
+                                <td th:text="${#numbers.formatDecimal(a.precioTotal, 0, 'COMMA', 2, 'POINT')} + '€'">0€</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(alquileresRecientes)}">
+                                <td colspan="4" class="text-muted text-center">Sin alquileres recientes.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

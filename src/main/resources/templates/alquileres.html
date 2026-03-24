@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head(~{::title})}">
+    <title>Alquileres - RentCar</title>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: navbar}"></div>
+    <div th:replace="~{fragments/header :: scripts}"></div>
+
+    <div class="container container-main">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="page-title">Alquileres</h2>
+            <a th:href="@{/alquileres/nuevo}" class="btn btn-primary btn-sm btn-primary-custom"> <i class="bi bi-plus-lg"></i> Nuevo alquiler</a>
+        </div>
+
+        <div class="mb-3 d-flex gap-2">
+            <input class="form-control form-control-lg" placeholder="Buscar por cliente, vehículo o ID">
+            <select class="form-select w-auto">
+                <option>Todos los estados</option>
+            </select>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-borderless align-middle">
+                <thead>
+                    <tr class="text-muted-small">
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Vehículos</th>
+                        <th>Fecha inicio</th>
+                        <th>Fecha fin</th>
+                        <th>Estado</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="alquiler : ${listaAlquileres}">
+                        <td th:text="${alquiler.id}">1</td>
+                        <td th:text="${alquiler.cliente != null ? alquiler.cliente.nombre : '-'}">Nombre Cliente</td>
+                        <td th:text="${alquiler.vehiculo != null ? alquiler.vehiculo.matricula : '-'}">1234ABC</td>
+                        <td th:text="${alquiler.fechaInicio}">2026-03-01</td>
+                        <td th:text="${alquiler.fechaFin}">2026-03-10</td>
+                        <td>
+                            <span th:switch="${alquiler.estado}">
+                                <span th:case="'EN_CURSO'" class="badge-estado badge-alquilado">En curso</span>
+                                <span th:case="'PENDIENTE'" class="badge-estado badge-mantenimiento">Pendiente</span>
+                                <span th:case="'FINALIZADO'" class="badge-estado badge-disponible">Finalizado</span>
+                                <span th:case="*" class="text-muted-small" th:text="${alquiler.estado}">-</span>
+                            </span>
+                        </td>
+                        <td th:text="${alquiler.precioTotal}">100€</td>
+                        <td class="actions">
+                            <a th:href="@{/alquileres/editar/{id}(id=${alquiler.id})}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                            <a th:href="@{/alquileres/eliminar/{id}(id=${alquiler.id})}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+:root{
+  --primary:#2b0f3a; /* deep purple as in mockup */
+  --muted:#f6f7fb;
+}
+body{background:var(--muted);font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+.container-main{padding:2.5rem 1.5rem}
+.page-title{font-size:28px;font-weight:700;margin-bottom:1rem}
+.card-list{background:white;border-radius:8px;padding:1rem;border:1px solid #eee}
+.table thead th{border-bottom:0}
+.table tbody td{vertical-align:middle}
+.btn-primary-custom{background:var(--primary);border-color:var(--primary);color:white}
+.badge-estado{padding:.35rem .6rem;border-radius:999px;font-weight:600}
+.badge-disponible{background:#e6fff2;color:#007a3a}
+.badge-alquilado{background:#eef2ff;color:#3b4fc1}
+.badge-mantenimiento{background:#fff5e6;color:#d97706}
+.navbar .nav-link{color:#6b7280}
+.navbar .nav-link.active{font-weight:600;color:var(--primary)}
+.table-responsive{background:white;padding:1rem;border-radius:8px;border:1px solid #eef2f6}
+.actions a{margin-right:.5rem}
+
+/* small helper */
+.text-muted-small{color:#9ca3af}
+

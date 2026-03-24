@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head(~{::title})}">
+    <title th:text="${vehiculo.id} != null ? 'Editar Vehículo' : 'Registrar Nuevo Vehículo'">Vehículo</title>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: navbar}"></div>
+    <div th:replace="~{fragments/header :: scripts}"></div>
+
+    <div class="container container-main">
+        <div class="card-list">
+            <h3 th:text="${vehiculo.id} != null ? 'Editar Vehículo' : 'Registrar Nuevo Vehículo'" class="mb-3"></h3>
+            <form th:action="${vehiculo.id} != null ? @{'/vehiculos/' + ${vehiculo.id}} : @{/vehiculos}" th:object="${vehiculo}" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Marca</label>
+                        <input class="form-control" type="text" th:field="*{marca}" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Modelo</label>
+                        <input class="form-control" type="text" th:field="*{modelo}" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Matrícula</label>
+                        <input class="form-control" type="text" th:field="*{matricula}" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" th:field="*{estado}">
+                            <option value="DISPONIBLE">Disponible</option>
+                            <option value="ALQUILADO">Alquilado</option>
+                            <option value="EN_MANTENIMIENTO">En Mantenimiento</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary btn-primary-custom">
+                        <span th:text="${vehiculo.id} != null ? 'Actualizar Vehículo' : 'Guardar Vehículo'"></span>
+                    </button>
+                    <a th:href="@{/vehiculos}" class="btn btn-link">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

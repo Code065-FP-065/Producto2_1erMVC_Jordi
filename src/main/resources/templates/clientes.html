@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head(~{::title})}">
+    <title>Clientes - RentCar</title>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: navbar}"></div>
+    <div th:replace="~{fragments/header :: scripts}"></div>
+
+    <div class="container container-main">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="page-title">Clientes</h2>
+            <a th:href="@{/clientes/nuevo}" class="btn btn-primary btn-sm btn-primary-custom"> <i class="bi bi-plus-lg"></i> Nuevo cliente</a>
+        </div>
+
+        <div class="mb-3 d-flex gap-2">
+            <input class="form-control form-control-lg" placeholder="Buscar por nombre, email o DNI">
+            <select class="form-select w-auto">
+                <option>Todos</option>
+            </select>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-borderless align-middle">
+                <thead>
+                    <tr class="text-muted-small">
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>DNI</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="cliente : ${listaClientes}">
+                        <td th:text="${cliente.id}">1</td>
+                        <td th:text="${cliente.nombre}">Nombre</td>
+                        <td th:text="${cliente.apellidos}">Apellidos</td>
+                        <td th:text="${cliente.email}">email@example.com</td>
+                        <td th:text="${cliente.telefono}">+34 600 000 000</td>
+                        <td th:text="${cliente.dni}">12345678A</td>
+                        <td class="actions">
+                            <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                            <a th:href="@{/clientes/eliminar/{id}(id=${cliente.id})}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
