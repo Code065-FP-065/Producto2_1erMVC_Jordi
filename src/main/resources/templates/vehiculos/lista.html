@@ -1,65 +1,77 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Vehículos - AlquilaTusVehiculos</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-</head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Vehículos')}"></head>
 <body>
 
-<header>
-    <h1>AlquilaTusVehiculos</h1>
-    <p>Gestión de vehículos</p>
-</header>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
 
-<nav>
-    <a th:href="@{/}">Inicio</a>
-    <a th:href="@{/vehiculos}">Vehículos</a>
-    <a th:href="@{/clientes}">Clientes</a>
-    <a th:href="@{/alquileres}">Alquileres</a>
-</nav>
+<main class="page-container">
+    <section class="page-header">
+        <h1 class="page-title">Vehículos</h1>
+    </section>
 
-<main>
-    <h2>Lista de Vehículos</h2>
+    <section class="toolbar">
+        <a th:href="@{/vehiculos/nuevo}" class="btn btn--primary">Nuevo vehículo</a>
 
-    <div class="actions">
-        <a class="button" th:href="@{/vehiculos/nuevo}">Nuevo vehículo</a>
-    </div>
+        <!-- PARA IMPLEMENTAR MÁS ADELANTE
+        <div class="toolbar__search">
+            <input type="text" placeholder="Buscar por marca, modelo o matricula">
+        </div>
 
-    <table>
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Matrícula</th>
-            <th>Marca</th>
-            <th>Modelo</th>
-            <th>Tipo</th>
-            <th>Precio Día</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="vehiculo : ${vehiculos}">
-            <td th:text="${vehiculo.idVehiculo}"></td>
-            <td th:text="${vehiculo.matricula}"></td>
-            <td th:text="${vehiculo.marca}"></td>
-            <td th:text="${vehiculo.modelo}"></td>
-            <td th:text="${vehiculo.tipo}"></td>
-            <td th:text="${vehiculo.precioDia}"></td>
-            <td th:text="${vehiculo.estado}"></td>
-            <td>
-                <a class="button" th:href="@{/vehiculos/editar/{id}(id=${vehiculo.idVehiculo})}">Editar</a>
-                <a class="button btn-delete"
-                   th:href="@{/vehiculos/eliminar/{id}(id=${vehiculo.idVehiculo})}"
-                   onclick="return confirm('¿Seguro que quieres eliminar este vehículo?')">
-                    Eliminar
-                </a>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+        <div class="toolbar__filter">
+            <select>
+                <option>Todos</option>
+            </select>
+        </div>
+        -->
+    </section>
+
+    <section class="card">
+        <div class="card__body card__body--no-padding">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Matrícula</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Tipo</th>
+                    <th>Precio/día</th>
+                    <th>Estado</th>
+                    <th>Fecha alta</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="vehiculo : ${vehiculos}">
+                    <td th:text="${vehiculo.idVehiculo}"></td>
+                    <td th:text="${vehiculo.matricula}"></td>
+                    <td th:text="${vehiculo.marca}"></td>
+                    <td th:text="${vehiculo.modelo}"></td>
+                    <td th:text="${vehiculo.tipo}"></td>
+                    <td th:text="${vehiculo.precioDia}"></td>
+                    <td th:text="${vehiculo.estado}"></td>
+                    <td th:text="${#temporals.format(vehiculo.createdAt, 'yyyy-MM-dd')}"></td>
+                    <td>
+                        <div class="table-actions">
+                            <!-- Para añadir vista detalles
+                            <a href="#" class="icon-action">Ver</a>
+                            -->
+                            <a th:href="@{/vehiculos/editar/{id}(id=${vehiculo.idVehiculo})}" class="icon-action">Editar</a>
+                            <form th:action="@{/vehiculos/eliminar/{id}(id=${vehiculo.idVehiculo})}" method="post" class="inline-form">
+                                <button type="submit" class="icon-action icon-action--danger">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>
 </html>

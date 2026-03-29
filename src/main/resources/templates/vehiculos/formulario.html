@@ -1,72 +1,73 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Formulario Vehículo</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-</head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Nuevo vehiculo')}"></head>
 <body>
 
-<header>
-    <h1>AlquilaTusVehiculos</h1>
-    <p>Formulario de vehículos</p>
-</header>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
 
-<nav>
-    <a th:href="@{/}">Inicio</a>
-    <a th:href="@{/vehiculos}">Vehículos</a>
-    <a th:href="@{/clientes}">Clientes</a>
-    <a th:href="@{/alquileres}">Alquileres</a>
-</nav>
+<main class="page-container">
+    <section class="page-header">
+        <h1 class="page-title"
+            th:text="${vehiculo.idVehiculo != null} ? 'Editar vehiculo' : 'Nuevo vehiculo'">
+            Formulario vehiculo
+        </h1>
+        <p class="page-subtitle">Completa los datos del vehiculo</p>
+    </section>
 
-<main>
-    <h2 th:text="${vehiculo.idVehiculo == null} ? 'Nuevo Vehículo' : 'Editar Vehículo'"></h2>
+    <section class="card form-card">
+        <div class="card__body">
+            <form th:action="@{/vehiculos/guardar}" th:object="${vehiculo}" method="post" class="form-grid">
 
-    <form th:action="@{/vehiculos/guardar}" th:object="${vehiculo}" method="post">
+                <input type="hidden" th:field="*{idVehiculo}">
 
-        <input type="hidden" th:field="*{idVehiculo}" />
+                <div class="form-group">
+                    <label for="matricula">Matrícula</label>
+                    <input id="matricula" type="text" th:field="*{matricula}" placeholder="Introduce la matrícula" required>
+                </div>
 
-        <div class="form-group">
-            <label>Matrícula</label>
-            <input type="text" th:field="*{matricula}" required>
+                <div class="form-group">
+                    <label for="marca">Marca</label>
+                    <input id="marca" type="text" th:field="*{marca}" placeholder="Introduce la marca" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="modelo">Modelo</label>
+                    <input id="modelo" type="text" th:field="*{modelo}" placeholder="Introduce el modelo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo</label>
+                    <input id="tipo" type="text" th:field="*{tipo}" placeholder="Introduce el tipo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="precioDia">Precio por día</label>
+                    <input id="precioDia" type="number" step="0.01" min="0" th:field="*{precioDia}" placeholder="0.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="estado">Estado</label>
+                    <select id="estado" th:field="*{estado}" required>
+                        <option value="">Selecciona un estado</option>
+                        <option th:each="estado : ${estadosVehiculo}"
+                                th:value="${estado}"
+                                th:text="${estado}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/vehiculos}" class="btn btn--outline">Cancelar</a>
+                    <button type="submit" class="btn btn--primary">Guardar vehículo</button>
+                </div>
+
+            </form>
         </div>
-
-        <div class="form-group">
-            <label>Marca</label>
-            <input type="text" th:field="*{marca}" required>
-        </div>
-
-        <div class="form-group">
-            <label>Modelo</label>
-            <input type="text" th:field="*{modelo}" required>
-        </div>
-
-        <div class="form-group">
-            <label>Tipo</label>
-            <input type="text" th:field="*{tipo}" required>
-        </div>
-
-        <div class="form-group">
-            <label>Precio por día</label>
-            <input type="number" step="0.01" th:field="*{precioDia}" required>
-        </div>
-
-        <div class="form-group">
-            <label>Estado</label>
-            <select th:field="*{estado}">
-                <option th:each="estado : ${estados}"
-                        th:value="${estado}"
-                        th:text="${estado}">
-                </option>
-            </select>
-        </div>
-
-        <div class="actions">
-            <button type="submit">Guardar</button>
-            <a class="button btn-secondary" th:href="@{/vehiculos}">Cancelar</a>
-        </div>
-    </form>
+    </section>
 </main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>
 </html>
